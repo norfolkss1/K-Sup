@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kitchen Procurement</title>
+<style>
+:root{--bg:#f4f6f3;--p:#fff;--ink:#14201a;--soft:#5d6b62;--line:#dde4dd;--ac:#1f6f4a;--ac2:#e3f2EA;--warn:#b7791f;--bad:#c0392b;--blue:#1f5fa8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101512;--p:#19201b;--ink:#eaf1ec;--soft:#9aa9a0;--line:#2b362e;--ac:#3fae7a;--ac2:#1d3427;--warn:#e0a63c;--bad:#ef6a5b;--blue:#6aa6e8;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{max-width:880px;margin:0 auto;padding:0 12px calc(86px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+.brand{font-weight:800;font-size:17px;flex:1}.brand small{display:block;font-weight:500;color:var(--soft);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ac);display:inline-block;margin-right:4px}.dot.off{background:var(--bad)}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--ac);color:#fff;cursor:pointer}.btn.s{background:var(--p);color:var(--ink);border:1.5px solid var(--line)}.btn.d{background:var(--bad)}.btn.sm{padding:6px 10px;font-size:13px}.btn.w{width:100%}
+.card{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--p)}input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+h2{margin:6px 0 10px;font-size:20px}.mut{color:var(--soft);font-size:13px}.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.right{text-align:right}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chip{flex:0 0 auto;padding:6px 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--p);font-weight:600;font-size:13px;cursor:pointer;color:var(--soft)}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.th{width:46px;height:46px;border-radius:10px;background:var(--ac2);display:grid;place-items:center;font-size:22px;flex:none;overflow:hidden}.th img{width:100%;height:100%;object-fit:cover}
+.it{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}.nm{font-weight:650}
+.qty{display:flex;align-items:center;gap:4px}.qty button{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--p);font-size:18px;font-weight:700;cursor:pointer}.qty input{width:58px;text-align:center;padding:7px 2px}
+.bd{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}.bd.pending{background:#fdf0d5;color:#8a5a00}.bd.approved{background:#dbeafe;color:#1d4f8f}.bd.ordered{background:#d8f1e3;color:#17633f}.bd.rejected{background:#fde0dc;color:#9b2c20}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--p);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;max-width:130px;background:none;border:0;padding:6px 2px;color:var(--soft);font-size:11px;font-weight:700;cursor:pointer;position:relative}nav button b{display:block;font-size:20px}nav button.on{color:var(--ac)}
+nav i{position:absolute;top:0;right:22%;background:var(--bad);color:#fff;border-radius:10px;font-style:normal;font-size:10px;padding:0 5px;line-height:16px}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));max-width:856px;margin:0 auto;z-index:5}
+.mb{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}.mb[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.mb{align-items:center}.sheet{border-radius:18px}}
+.login{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.who{text-align:center;padding:18px 8px;cursor:pointer}.av{width:56px;height:56px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;margin:0 auto 8px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:10px auto}.pad button{padding:14px;font-size:20px;font-weight:700;border-radius:12px;border:1.5px solid var(--line);background:var(--p);cursor:pointer}
+.dots{text-align:center;font-size:28px;letter-spacing:10px;height:40px}.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}.kp div{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:10px}.kp b{display:block;font-size:19px}
+.bw{height:10px;background:var(--ac2);border-radius:6px;overflow:hidden;margin-top:3px}.bw i{display:block;height:100%;background:var(--ac)}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-weight:600;display:none}
+.lbl{font-size:12px;font-weight:700;color:var(--soft);margin:10px 0 4px;display:block}
+</style></head><body>
+<div id="app"></div><div id="modal" class="mb" hidden></div><div id="toast"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,deleteField,onSnapshot,collection,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db=getFirestore(initializeApp({
+  apiKey: "AIzaSyBqqcXUkCrank_UNwdSwK8zsBEsQP7uIp4",
+  authDomain: "central-order-board.firebaseapp.com",
+  databaseURL: "https://central-order-board-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "central-order-board",
+  storageBucket: "central-order-board.firebasestorage.app",
+  messagingSenderId: "131290373437",
+  appId: "1:131290373437:web:64fceb53527a2093113954"
+}));
+const CATALOG={"Vegetables & Fruits": ["Apple Green", "Asparagus", "Avocado", "Banana", "Basil", "Beetroot", "Berries", "Broccolini", "Capsicum", "Carrot", "Cauliflower", "Celery", "Cherry Tomato", "Chervil", "Chili", "Chives", "Corriander", "Cucumber", "Dill", "Dragon Fruit", "Eggplant", "Fennel", "French Beans", "Garlic - Peel/Whole", "Kale", "Kiwi", "Leek", "Lemon", "Lettuce Radichio", "Lettuce Romain", "Letuce Iceberg", "Lime", "Micross", "Mint", "Mushroom Buton", "Onion: Red/White/Brown", "Orange", "Padron Peppers", "Papaya Green", "Parsley", "Passion Fruit", "Pineapple", "Plum", "Pomegranate", "Potato Finger", "Potato Local", "Purple Potato", "Red Cabbage", "Rock Melon", "Rocket Baby", "Rosemary", "Snow Peas", "Spinach", "Spring Onion", "Strawberry", "Sweet Potato", "Taragon", "Thyme", "Tomato Local", "Watermelon", "Zuchini Green"], "Dry Products": ["Agar-Agar", "Anchovie Black", "Apple Cider Vinegar", "BBQ Sauce", "Baked Beans", "Baking Powder", "Balsamic", "Bay Leaf", "Black Olive", "Black Pepper Whole", "Black Quinoa", "Bran Flakes", "Chia Seeds", "Chick Pea", "Chilli Jam", "Choco Pop", "Cinamon Powder", "Coconut Water", "Condenced Milk", "Corn Flakes", "Corn Starch", "Dry Apricot", "Dry Crunberry", "Egg", "Falafel Frozen", "Fish Sauce", "Flax Seed", "Foul Madames", "French Fries", "Frying Oil", "Gherkin", "Green Olives", "Green Peas Frozen", "Hazelnut", "Honey", "Horseradish Sauce", "Icing Sugar", "Ketchup", "Macaroni", "Maple Syrup", "Mayonaise", "Mustard", "Nutella", "Oil Corn", "Olive Oil", "Panko Breadcrumb", "Paprika", "Peanut", "Peanut Butter Crunchy", "Pecans", "Penne", "Picquilo Peppers", "Pista Stick/whole", "Pomegranat Molases", "Prunes", "Pumpkin Seed", "Red Vinegar", "Rice Vinegar", "Saffron", "Salt Fine", "Salt Maldon", "Sambal Oliek", "Soy Sauce", "Spaghetti", "Squid Ink", "Sushi Rice", "Sweet Potato Fries", "T45 Flour", "Tagliatelle", "Tahina", "Tempura Mix", "Tomato Paste", "Tomato Peeled", "Truffle Oil", "Walnut", "White Vinegar", "Whole Oats", "Worcesteshire Sauce"], "Protein": ["Beef Cold Cuts", "Beef Croqutas", "Beef Cuberoll Prime", "Beef Sausage", "Beef Trimmings", "Cheese Croquetas", "Chicken Breast W/wing", "Chicken Croquetas", "Chicken Sausage", "Chicken Whole", "Cod Fillet", "Lamb Rack", "Salmon Whole", "Shrimp 16/20", "Shrimp U15 With Head", "Smocked Mackrel", "Smocked Salmon", "Squid", "Turkey Bacon"], "Dairy": ["Arabic Cheese", "Brie Cheese", "Burata", "Butter", "Cheddar Cheese", "Cream", "Cream Cheese", "Feta", "Labneh", "Manchego Cheese", "Milk Long Life", "Parmesan", "Provolone", "Ricotta", "Yoghurt"], "Bread": ["Arabic Bread", "Bagel", "Bocadillo Bread", "Brioche", "Burger Bun", "Crystal Bread", "English Muffin", "Grisini", "Lavash", "Slider Bun", "Sourdough", "White Sourdough"], "Pastry": ["Acai", "Arabic Sweet", "Bamboo Leaves", "Banana Chips", "Chia", "Chocolate", "Coco Jalila Chocolate", "Cocoa Powder", "Dates", "Flour", "Frozen Berries", "Fruit Puree", "ME Macaroones", "Oats", "Pinacolada Icecream", "Pistachio Spread", "Sago", "Sugar", "Whipping Cream"], "BQT/ MIX ORDER": []};
+const stateRef=doc(db,'board_state','current'),cfgRef=doc(db,'po_config','users');
+const ROLES={chef:'Sous Chef / Orders',exec:'Executive Chef',purchasing:'Purchasing'};
+const TABS={chef:[['new','🛒','New order'],['market','📋','Market list'],['orders','🧾','Orders']],exec:[['approve','✅','Approvals'],['orders','🧾','Orders'],['spend','📊','Spend']],purchasing:[['buy','📦','To order'],['catalog','🏷️','Items'],['orders','🧾','Orders'],['spend','📊','Spend'],['team','👥','Team']]};
+const EMO={Veg:'🥬','Dry':'🥫',Pro:'🥩',Dai:'🧀',Bre:'🍞',Pas:'🥐',BQT:'🍽️'};
+window.addEventListener('error',e=>{const a=document.getElementById('app');if(a&&!a.innerHTML.trim())a.innerHTML='<div class="card" style="margin:16px"><b>App error</b><p class="mut">'+e.message+'</p></div>'});
+const S={err:'',user:null,tab:'',cat:'All',q:'',cart:{},tmp:{},pulled:[],items:{},orders:[],users:[],board:{},live:false,per:30,sf:'all',d:null,e:null};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(+n||0).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''),bid=(c,n)=>c.slice(0,3).toLowerCase()+'-'+slug(n);
+const fdt=t=>t?new Date(t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const emo=c=>EMO[(c||'').slice(0,3)]||EMO[(c||'').slice(0,3).toUpperCase()]||'📦';
+const total=l=>l.reduce((a,x)=>a+x.qty*x.price,0);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200)};
+const modal=h=>{const m=$('#modal');if(h==null){m.hidden=true;m.innerHTML='';return}m.innerHTML='<div class="sheet">'+h+'</div>';m.hidden=false};
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')modal()});
+const A={},I={};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t,e)});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-i]');if(t&&I[t.dataset.i])I[t.dataset.i](t,e)});
+const th=it=>`<div class="th">${it.photo?`<img src="${it.photo}" alt="">`:emo(it.cat)}</div>`;
+const cats=()=>[...new Set(Object.values(S.items).map(i=>i.cat))].sort();
+const list=()=>Object.values(S.items).filter(i=>(S.cat==='All'||i.cat===S.cat)&&i.name.toLowerCase().includes(S.q.toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name));
+const item=id=>S.items[id]||S.tmp[id];
+
+// ---------- data ----------
+const fail=e=>{console.error(e);toast('Could not save — check connection')};
+function listen(){
+ onSnapshot(collection(db,'po_catalog'),s=>{S.items={};s.forEach(d=>S.items[d.id]={id:d.id,...d.data()});S.live=true;render()},e=>{S.live=false;S.err=e.code+': '+e.message;render()});
+ onSnapshot(collection(db,'po_orders'),s=>{S.orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);render()});
+ onSnapshot(cfgRef,s=>{if(s.exists())S.users=s.data().list||[];render()},e=>{S.err=e.code+': '+e.message;render()});
+ onSnapshot(stateRef,s=>{S.board=s.data()||{};render()});
+}
+(async()=>{try{
+ const c=await getDoc(cfgRef);
+ if(!c.exists()){
+  await setDoc(cfgRef,{list:[{id:'u1',name:'Sous Chef',role:'chef',pin:'1111'},{id:'u2',name:'Executive Chef',role:'exec',pin:'2222'},{id:'u3',name:'Purchasing',role:'purchasing',pin:'3333'}]});
+  const b=writeBatch(db);for(const c in CATALOG)for(const n of CATALOG[c])b.set(doc(db,'po_catalog',bid(c,n)),{name:n,cat:c,code:'',price:0,unit:'',supplier:'',photo:'',upd:Date.now()});await b.commit();
+ }}catch(e){console.error(e);S.err=(e.code||'')+' '+e.message}
+ const id=sessionStorage.getItem('po-u');listen();if(id)S.pre=id;render()})();
+
+// ---------- render ----------
+function render(){
+ const f=document.activeElement,fid=f&&f.id,ss=f&&f.selectionStart;
+ if(S.pre&&S.users.length){S.user=S.users.find(u=>u.id===S.pre)||null;S.pre=null;if(S.user)S.tab=TABS[S.user.role][0][0]}
+ if(!S.user){$('#app').innerHTML=`<header><div class="brand">🍽️ Kitchen Procurement<small>Who's ordering?</small></div></header><div class="login">${S.users.map(u=>`<div class="card who" data-a="pick" data-id="${u.id}"><div class="av">${esc(u.name[0])}</div><div class="nm">${esc(u.name)}</div><div class="mut">${ROLES[u.role]}</div></div>`).join('')||S.err?`<div class="card" style="grid-column:1/-1"><b>Can't reach the database</b><p class="mut">${esc(S.err)}</p><p class="mut">Check that the new firestore.rules are published in Firebase, and that you opened the file from a web address (https://) or a local server rather than inside the chat preview.</p></div>`:'<p class="mut">Loading…</p>'}</div>`;return}
+ const u=S.user,tabs=TABS[u.role],pend=S.orders.filter(o=>o.status==='pending').length,appr=S.orders.filter(o=>o.status==='approved').length;
+ const bd={approve:pend,buy:appr};
+ $('#app').innerHTML=`<header><div class="brand">${esc(u.name)}<small><span class="dot ${S.live?'':'off'}"></span>${ROLES[u.role]}</small></div><button class="btn s sm" data-a="out">Log out</button></header>${VIEW[S.tab]?.()||''}
+ <nav>${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-id="${t[0]}"><b>${t[1]}</b>${t[2]}${bd[t[0]]?`<i>${bd[t[0]]}</i>`:''}</button>`).join('')}</nav>`;
+ if(fid&&$('#'+fid)){$('#'+fid).focus();try{$('#'+fid).setSelectionRange(ss,ss)}catch(e){}}
+}
+const chipsH=()=>`<div class="chips">${['All',...cats()].map(c=>`<span class="chip ${S.cat===c?'on':''}" data-a="cat" data-id="${esc(c)}">${esc(c)}</span>`).join('')}</div>`;
+const search=p=>`<input id="q" data-i="q" placeholder="${p}" value="${esc(S.q)}" style="margin-bottom:8px">`;
+const badge=s=>`<span class="bd ${s}">${{pending:'Awaiting Exec Chef',approved:'With Purchasing',ordered:'Ordered',rejected:'Returned'}[s]}</span>`;
+const ocard=o=>`<div class="card" data-a="open" data-id="${o.id}" style="cursor:pointer"><div class="row"><div class="grow"><div class="nm">${o.no} ${o.edited?'<span class="mut">✎ edited</span>':''}</div><div class="mut">${esc(o.by)} · ${fdt(o.at)} · ${o.lines.length} items</div></div><div class="right">${badge(o.status)}<div class="nm">AED ${money(o.total)}</div></div></div></div>`;
+
+const VIEW={
+ new(){const c=Object.keys(S.cart),n=c.length;
+  return `${search('Search products…')}${chipsH()}<div class="card" id="L">${rows()}</div>${n?`<div class="bar"><button class="btn w" data-a="review">Review order · ${n} items · AED ${money(total(cartLines()))}</button></div>`:''}`},
+ market(){const rq=S.board.requests||{},m=bmap(),ids=Object.keys(rq).filter(i=>m[i]);
+  return `<h2>Market list</h2><p class="mut">Requests from line cooks. Tick what you want, add to your order, then review.</p>${ids.length?`<div class="card">${ids.map(i=>`<label class="it"><input type="checkbox" class="mk" data-id="${i}" checked style="width:22px;height:22px"><div class="grow"><div class="nm">${esc(m[i].name)} <span class="mut">× ${rq[i].qty}</span></div><div class="mut">${esc(m[i].cat)} · ${esc(rq[i].requestedBy||'?')}${rq[i].comment?' · “'+esc(rq[i].comment)+'”':''}</div></div></label>`).join('')}</div><button class="btn w" data-a="pull">Add selected to order</button>`:'<div class="card mut">Nothing requested right now 🎉</div>'}`},
+ orders(){const mine=S.user.role==='chef'?S.orders.filter(o=>o.byId===S.user.id):S.orders,fl=mine.filter(o=>S.sf==='all'||o.status===S.sf);
+  return `<h2>Order history</h2><div class="chips">${['all','pending','approved','ordered','rejected'].map(s=>`<span class="chip ${S.sf===s?'on':''}" data-a="sf" data-id="${s}">${s==='all'?'All':s==='rejected'?'Returned':s[0].toUpperCase()+s.slice(1)}</span>`).join('')}</div>${fl.map(ocard).join('')||'<div class="card mut">No orders yet.</div>'}`},
+ approve(){const l=S.orders.filter(o=>o.status==='pending').reverse();return `<h2>Waiting for your approval</h2>${l.map(ocard).join('')||'<div class="card mut">All clear ✅</div>'}`},
+ buy(){const l=S.orders.filter(o=>o.status==='approved').reverse();return `<h2>Approved — ready to order</h2>${l.map(ocard).join('')||'<div class="card mut">Nothing waiting.</div>'}`},
+ catalog(){return `<div class="row" style="margin-bottom:8px"><div class="grow">${search('Search items or codes…')}</div></div><div class="row" style="margin-bottom:8px"><button class="btn grow" data-a="edit" data-id="">＋ New item</button><button class="btn s" data-a="imp">⇪ Import CSV</button></div>${chipsH()}<div class="card" id="L">${rows(1)}</div>`},
+ spend(){const t0=S.per?Date.now()-S.per*864e5:0,os=S.orders.filter(o=>o.status==='ordered'&&o.orderedAt>=t0),sp=total2(os),by={},it={},mo={};
+  os.forEach(o=>{o.lines.forEach(l=>{const v=l.qty*l.price;by[l.cat]=(by[l.cat]||0)+v;it[l.name]=(it[l.name]||0)+v});const k=new Date(o.orderedAt).toISOString().slice(0,7);mo[k]=(mo[k]||0)+o.total});
+  const aw=total2(S.orders.filter(o=>o.status==='approved')),bars=(m,n)=>{const e=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n),mx=e[0]?.[1]||1;return e.map(([k,v])=>`<div style="margin:8px 0"><div class="row"><span class="grow">${esc(k)}</span><b>${money(v)}</b></div><div class="bw"><i style="width:${v/mx*100}%"></i></div></div>`).join('')||'<span class="mut">No data</span>'};
+  return `<h2>Spending</h2><div class="chips">${[[30,'30 days'],[90,'90 days'],[365,'12 months'],[0,'All time']].map(p=>`<span class="chip ${S.per===p[0]?'on':''}" data-a="per" data-id="${p[0]}">${p[1]}</span>`).join('')}</div><div class="kp"><div class="mut">Spent<b>AED ${money(sp)}</b></div><div class="mut">Orders<b>${os.length}</b></div><div class="mut">Avg order<b>AED ${money(os.length?sp/os.length:0)}</b></div><div class="mut">Approved, not yet ordered<b>AED ${money(aw)}</b></div></div><div class="card"><b>By category</b>${bars(by,12)}</div><div class="card"><b>By month</b>${bars(Object.fromEntries(Object.entries(mo).sort().reverse()),12)}</div><div class="card"><b>Top items</b>${bars(it,10)}</div>`},
+ team(){return `<h2>Accounts & PINs</h2>${S.users.map(u=>`<div class="card row"><div class="av" style="margin:0;width:42px;height:42px;font-size:18px">${esc(u.name[0])}</div><div class="grow"><div class="nm">${esc(u.name)}</div><div class="mut">${ROLES[u.role]} · PIN ${esc(u.pin)}</div></div><button class="btn s sm" data-a="pin" data-id="${u.id}">PIN</button><button class="btn s sm" data-a="udel" data-id="${u.id}">✕</button></div>`).join('')}<div class="card"><b>Add account</b><input id="nn" placeholder="Name" style="margin:8px 0"><select id="nr" style="margin-bottom:8px">${Object.entries(ROLES).map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')}</select><input id="np" placeholder="4-digit PIN" inputmode="numeric" maxlength="4" style="margin-bottom:8px"><button class="btn w" data-a="uadd">Add account</button></div>`}
+};
+const total2=os=>os.reduce((a,o)=>a+o.total,0);
+function rows(adm){const l=list();return l.slice(0,150).map(i=>{const q=S.cart[i.id]?.q;return `<div class="it" ${adm?`data-a="edit" data-id="${i.id}" style="cursor:pointer"`:''}>${th(i)}<div class="grow"><div class="nm">${esc(i.name)}</div><div class="mut">${i.code?esc(i.code)+' · ':''}${i.price?'AED '+money(i.price):'no price'}${i.unit?' / '+esc(i.unit):''}</div></div>${adm?'<span class="mut">✎</span>':q?`<div class="qty"><button data-a="dec" data-id="${i.id}">−</button><input type="number" step="any" min="0" inputmode="decimal" data-i="cq" data-id="${i.id}" value="${q}"><button data-a="inc" data-id="${i.id}">＋</button></div>`:`<button class="btn s sm" data-a="inc" data-id="${i.id}">Add</button>`}</div>`}).join('')+(l.length>150?'<div class="mut" style="padding:8px">Refine search to see more…</div>':'')||'<div class="mut">No items found.</div>'}
+const bmap=()=>{const m={};for(const c in CATALOG)for(const n of CATALOG[c])m[bid(c,n)]={name:n,cat:c};for(const x of S.board.customItems||[])m[x.id]={name:x.name,cat:x.category};return m};
+const cartLines=()=>Object.entries(S.cart).map(([id,c])=>{const i=item(id)||{};return {id,name:i.name,cat:i.cat,unit:i.unit||'',code:i.code||'',price:+i.price||0,qty:+c.q||0,from:c.from||''}}).filter(l=>l.name);
+
+// ---------- actions ----------
+A.pick=t=>{const u=S.users.find(x=>x.id===t.dataset.id);S.pin='';S.pu=u;modal(`<div class="av">${esc(u.name[0])}</div><h2 style="text-align:center">${esc(u.name)}</h2><div class="dots" id="dots"></div><div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-a="key" data-id="${k}">${k}</button>`).join('')}</div>`)};
+A.key=t=>{const k=t.dataset.id,d=$('#dots');S.pin=k==='⌫'?S.pin.slice(0,-1):(S.pin+k).slice(0,4);d.textContent='●'.repeat(S.pin.length);
+ if(S.pin.length===4){if(S.pin===S.pu.pin){S.user=S.pu;sessionStorage.setItem('po-u',S.pu.id);S.tab=TABS[S.pu.role][0][0];modal();render()}else{d.classList.add('shake');setTimeout(()=>{d.classList.remove('shake');S.pin='';d.textContent=''},350)}}};
+A.out=()=>{S.user=null;S.cart={};S.pulled=[];sessionStorage.removeItem('po-u');render()};
+A.tab=t=>{S.tab=t.dataset.id;S.cat='All';S.q='';render();scrollTo(0,0)};
+A.cat=t=>{S.cat=t.dataset.id;render()};A.sf=t=>{S.sf=t.dataset.id;render()};A.per=t=>{S.per=+t.dataset.id;render()};
+I.q=t=>{S.q=t.value;const L=$('#L');if(L)L.innerHTML=rows(S.tab==='catalog')};
+A.inc=t=>{const c=S.cart[t.dataset.id]||(S.cart[t.dataset.id]={q:0});c.q=+c.q+1;render()};
+A.dec=t=>{const c=S.cart[t.dataset.id];c.q=+c.q-1;if(c.q<=0)delete S.cart[t.dataset.id];render()};
+I.cq=t=>{const v=parseFloat(t.value);if(v>0)S.cart[t.dataset.id].q=v;const b=$('.bar button');if(b)b.textContent=`Review order · ${Object.keys(S.cart).length} items · AED ${money(total(cartLines()))}`};
+A.pull=()=>{const rq=S.board.requests||{},m=bmap();let n=0;document.querySelectorAll('.mk:checked').forEach(c=>{const id=c.dataset.id,b=m[id],r=rq[id];let it=S.items[id]||Object.values(S.items).find(x=>x.name.toLowerCase()===b.name.toLowerCase());if(!it){it=S.tmp['t-'+id]={id:'t-'+id,name:b.name,cat:b.cat,price:0,unit:'',code:''}}
+ const k=S.cart[it.id]||(S.cart[it.id]={q:0,from:''});k.q=+k.q+(+r.qty||1);k.from=(k.from?k.from+', ':'')+(r.requestedBy||'');S.pulled.push(id);n++});
+ if(n){toast(n+' items added');S.tab='new';render()}};
+A.review=()=>{const l=cartLines();modal(`<h2>Review order</h2>${l.map(x=>`<div class="it"><div class="grow"><div class="nm">${esc(x.name)}</div><div class="mut">${x.qty} ${esc(x.unit)}${x.from?' · from '+esc(x.from):''}${x.price?'':' · price TBC'}</div></div><b>${money(x.qty*x.price)}</b></div>`).join('')}<div class="row" style="margin:10px 0"><b class="grow">Total</b><b>AED ${money(total(l))}</b></div><label class="lbl">Note for Executive Chef (optional)</label><textarea id="on" rows="2"></textarea><div class="row" style="margin-top:12px"><button class="btn s" data-a="close">Keep editing</button><button class="btn grow" data-a="submit">Send for approval</button></div>`)};
+A.close=()=>modal();
+A.submit=async()=>{const l=cartLines();if(!l.length)return;const d=new Date(),no='PO-'+d.toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
+ try{await setDoc(doc(db,'po_orders',no),{no,status:'pending',by:S.user.name,byId:S.user.id,at:Date.now(),lines:l,total:total(l),note:$('#on').value.trim(),edited:false});
+  if(S.pulled.length)await updateDoc(stateRef,Object.fromEntries(S.pulled.map(i=>['requests.'+i,deleteField()])));
+  S.cart={};S.pulled=[];modal();S.tab='orders';toast('Sent to Executive Chef ✔');render()}catch(e){fail(e)}};
+A.open=t=>{const o=S.orders.find(x=>x.id===t.dataset.id);S.d=structuredClone(o);S.d0=JSON.stringify(o.lines.map(l=>l.qty));showOrder()};
+function showOrder(){const o=S.d,r=S.user.role,ex=r==='exec'&&o.status==='pending',pu=r==='purchasing'&&o.status==='approved';
+ modal(`<div class="row"><h2 class="grow">${o.no}</h2>${badge(o.status)}</div><div class="mut">By ${esc(o.by)} · ${fdt(o.at)}${o.approvedBy?` · approved by ${esc(o.approvedBy)} ${fdt(o.approvedAt)}`:''}${o.orderedBy?` · ordered by ${esc(o.orderedBy)} ${fdt(o.orderedAt)}`:''}</div>${o.note?`<div class="card" style="margin-top:8px">📝 ${esc(o.note)}</div>`:''}${o.reason?`<div class="card" style="margin-top:8px;border-color:var(--bad)">↩ Returned: ${esc(o.reason)}</div>`:''}
+ <div class="card" style="margin-top:8px">${o.lines.map((l,i)=>`<div class="it"><div class="grow"><div class="nm">${esc(l.name)}</div><div class="mut">${esc(l.cat)}${l.code?' · '+esc(l.code):''}${l.from?' · '+esc(l.from):''}</div></div>${ex?`<div class="qty"><input type="number" step="any" data-i="lq" data-id="${i}" value="${l.qty}"><span class="mut">${esc(l.unit)}</span></div><button class="btn s sm" data-a="lrm" data-id="${i}">✕</button>`:pu?`<div class="qty"><span class="mut">${l.qty}${esc(l.unit)} ×</span><input type="number" step="any" data-i="lp" data-id="${i}" value="${l.price}"></div>`:`<div class="right"><b>${money(l.qty*l.price)}</b><div class="mut">${l.qty}${esc(l.unit)} × ${money(l.price)}</div></div>`}</div>`).join('')}</div>
+ <div class="row" style="margin:8px 0"><b class="grow">Total</b><b id="tot">AED ${money(total(o.lines))}</b></div>
+ ${ex?`<label class="lbl">Return reason (only if sending back)</label><input id="rr" placeholder="e.g. too much stock, use fridge items first"><div class="row" style="margin-top:12px"><button class="btn d" data-a="reject">Return</button><button class="btn grow" data-a="approve">Approve → Purchasing</button></div>`:''}
+ ${pu?`<button class="btn w" data-a="ordered">Mark as ordered</button>`:''}
+ ${o.status==='rejected'&&r==='chef'?`<button class="btn w" data-a="reopen">Edit & resubmit</button>`:''}<button class="btn s w" data-a="close" style="margin-top:8px">Close</button>`)}
+const upd=async(p,m)=>{try{await updateDoc(doc(db,'po_orders',S.d.id),p);modal();toast(m)}catch(e){fail(e)}};
+const ut=()=>{$('#tot').textContent='AED '+money(total(S.d.lines))};
+I.lq=t=>{S.d.lines[t.dataset.id].qty=+t.value||0;ut()};I.lp=t=>{S.d.lines[t.dataset.id].price=+t.value||0;ut()};
+A.lrm=t=>{S.d.lines.splice(t.dataset.id,1);showOrder()};
+A.approve=()=>{const o=S.d;o.lines=o.lines.filter(l=>l.qty>0);if(!o.lines.length)return toast('No items left — return the order instead');upd({lines:o.lines,total:total(o.lines),status:'approved',approvedBy:S.user.name,approvedAt:Date.now(),edited:JSON.stringify(o.lines.map(l=>l.qty))!==S.d0},'Approved ✔ — sent to Purchasing')};
+A.reject=()=>upd({status:'rejected',reason:$('#rr').value.trim()||'No reason given',approvedBy:S.user.name,approvedAt:Date.now()},'Returned to chef');
+A.ordered=()=>upd({lines:S.d.lines,total:total(S.d.lines),status:'ordered',orderedBy:S.user.name,orderedAt:Date.now()},'Marked as ordered ✔');
+A.reopen=async()=>{const o=S.d;o.lines.forEach(l=>{if(!S.items[l.id])S.tmp[l.id]={...l};S.cart[l.id]={q:l.qty,from:l.from}});try{await deleteDoc(doc(db,'po_orders',o.id))}catch(e){}modal();S.tab='new';render()};
+
+// items
+A.edit=t=>{const i=S.items[t.dataset.id];S.e=i?{...i}:{id:'',name:'',cat:S.cat==='All'?'':S.cat,code:'',price:'',unit:'',supplier:'',photo:''};showItem()};
+function showItem(){const e=S.e,f=(k,l,x='')=>`<label class="lbl">${l}</label><input data-i="ef" data-id="${k}" value="${esc(e[k])}" ${x}>`;
+ modal(`<h2>${e.id?'Edit item':'New item'}</h2><div class="row"><div class="th" style="width:72px;height:72px">${e.photo?`<img src="${e.photo}">`:emo(e.cat)}</div><div class="grow"><label class="btn s sm" style="display:inline-block">📷 Photo<input type="file" accept="image/*" data-i="ph" hidden></label> ${e.photo?'<button class="btn s sm" data-a="phx">Remove</button>':''}</div></div>${f('name','Name')}${f('cat','Category','list="cl"')}<datalist id="cl">${cats().map(c=>`<option value="${esc(c)}">`).join('')}</datalist><div class="row"><div class="grow">${f('code','Item code')}</div><div class="grow">${f('price','Price (AED)','type="number" step="any" inputmode="decimal"')}</div></div><div class="row"><div class="grow">${f('unit','Unit (kg, pcs…)')}</div><div class="grow">${f('supplier','Supplier')}</div></div><div class="row" style="margin-top:14px">${e.id?'<button class="btn d" data-a="idel">Delete</button>':''}<button class="btn s" data-a="close">Cancel</button><button class="btn grow" data-a="isave">Save</button></div>`)}
+I.ef=t=>{S.e[t.dataset.id]=t.value};
+I.ph=async t=>{if(!t.files[0])return;S.e.photo=await shrink(t.files[0]);showItem()};A.phx=()=>{S.e.photo='';showItem()};
+const shrink=f=>new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,240/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};i.src=URL.createObjectURL(f)});
+A.isave=async()=>{const e=S.e;if(!e.name.trim()||!e.cat.trim())return toast('Name and category required');const id=e.id||'n-'+Date.now().toString(36);
+ try{await setDoc(doc(db,'po_catalog',id),{name:e.name.trim(),cat:e.cat.trim(),code:String(e.code).trim(),price:+e.price||0,unit:e.unit.trim(),supplier:e.supplier.trim(),photo:e.photo||'',upd:Date.now()});modal();toast('Saved ✔')}catch(x){fail(x)}};
+A.idel=async()=>{if(!confirm('Delete '+S.e.name+'? Past orders keep their records.'))return;try{await deleteDoc(doc(db,'po_catalog',S.e.id));modal();toast('Deleted')}catch(x){fail(x)}};
+A.imp=()=>modal(`<h2>Import price list</h2><p class="mut">Paste rows or choose a CSV: <b>code, description, price</b>, optional unit, category. Existing items (same code or name) get the new code/price; others are added.</p><input type="file" accept=".csv,.txt" data-i="impf"><textarea id="csv" rows="7" placeholder="50165190,MILK FULL FAT 2L,10.35,pc,Dairy" style="margin-top:8px"></textarea><div class="row" style="margin-top:10px"><button class="btn s" data-a="close">Cancel</button><button class="btn grow" data-a="impgo">Import</button></div>`);
+I.impf=t=>{const r=new FileReader();r.onload=()=>$('#csv').value=r.result;r.readAsText(t.files[0])};
+A.impgo=async()=>{const ps=l=>{const o=[];let c='',q=0;for(const ch of l){if(ch==='"')q=!q;else if(!q&&(ch===','||ch==='\t'||ch===';')){o.push(c.trim());c=''}else c+=ch}o.push(c.trim());return o};
+ const by=Object.values(S.items),ops=[];
+ $('#csv').value.split(/\r?\n/).forEach(l=>{let c=ps(l);while(c.length&&c[0]==='')c.shift();const p=parseFloat((c[2]||'').replace(/,(\d{2})$/,'.$1'));if(c.length<3||isNaN(p))return;
+  const ex=by.find(i=>(c[0]&&i.code===c[0])||i.name.toLowerCase()===c[1].toLowerCase());
+  ops.push(ex?[ex.id,{...ex,code:c[0],price:p,upd:Date.now()}]:['n-'+Math.random().toString(36).slice(2,9),{name:c[1],cat:c[4]||'Imported',code:c[0],price:p,unit:c[3]||'',supplier:'',photo:'',upd:Date.now()}])});
+ try{for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(([id,d])=>{delete d.id;b.set(doc(db,'po_catalog',id),d)});await b.commit()}modal();toast(ops.length+' items imported')}catch(e){fail(e)}};
+
+// team
+const saveU=l=>setDoc(cfgRef,{list:l}).catch(fail);
+A.pin=t=>{const p=prompt('New 4-digit PIN');if(p&&/^\d{4}$/.test(p)){if(S.users.some(u=>u.pin===p))return toast('PIN already used');saveU(S.users.map(u=>u.id===t.dataset.id?{...u,pin:p}:u))}else if(p)toast('PIN must be 4 digits')};
+A.udel=t=>{const u=S.users.find(x=>x.id===t.dataset.id);if(u.id===S.user.id)return toast("You can't remove yourself");if(confirm('Remove '+u.name+'?'))saveU(S.users.filter(x=>x.id!==u.id))};
+A.uadd=()=>{const n=$('#nn').value.trim(),p=$('#np').value.trim();if(!n||!/^\d{4}$/.test(p))return toast('Name and 4-digit PIN needed');if(S.users.some(u=>u.pin===p))return toast('PIN already used');saveU([...S.users,{id:'u'+Date.now().toString(36),name:n,role:$('#nr').value,pin:p}])};
+</script></body></html>
