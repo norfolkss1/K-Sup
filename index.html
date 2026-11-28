@@ -72,26 +72,27 @@ const list=()=>Object.values(S.items).filter(i=>(S.cat==='All'||i.cat===S.cat)&&
 const item=id=>S.items[id]||S.tmp[id];
 
 // ---------- data ----------
+const er=st=>e=>{S.live=false;S.err=st+' -> '+(e&&e.code||'error')+': '+((e&&e.message)||e);console.error(st,e);render()};
 const fail=e=>{console.error(e);toast('Could not save — check connection')};
 function listen(){
- onSnapshot(collection(db,'po_catalog'),s=>{S.items={};s.forEach(d=>S.items[d.id]={id:d.id,...d.data()});S.live=true;render()},e=>{S.live=false;S.err=(e.code||'error')+': '+(e.message||e);render()});
- onSnapshot(collection(db,'po_orders'),s=>{S.orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);render()});
- onSnapshot(cfgRef,s=>{if(s.exists())S.users=s.data().list||[];render()},e=>{S.err=(e.code||'error')+': '+(e.message||e);render()});
- onSnapshot(stateRef,s=>{S.board=s.data()||{};render()});
+ onSnapshot(collection(db,'po_catalog'),s=>{S.items={};s.forEach(d=>S.items[d.id]={id:d.id,...d.data()});S.live=true;render()},er('items'));
+ onSnapshot(collection(db,'po_orders'),s=>{S.orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);render()},er('orders'));
+ onSnapshot(cfgRef,s=>{if(s.exists())S.users=s.data().list||[];render()},er('accounts'));
+ onSnapshot(stateRef,s=>{S.board=s.data()||{};render()},er('market list'));
 }
 (async()=>{try{
  const c=await getDoc(cfgRef);
  if(!c.exists()){
   await setDoc(cfgRef,{list:[{id:'u1',name:'Sous Chef',role:'chef',pin:'1111'},{id:'u2',name:'Executive Chef',role:'exec',pin:'2222'},{id:'u3',name:'Purchasing',role:'purchasing',pin:'3333'}]});
   const b=writeBatch(db);for(const c in CATALOG)for(const n of CATALOG[c])b.set(doc(db,'po_catalog',bid(c,n)),{name:n,cat:c,code:'',price:0,unit:'',supplier:'',photo:'',upd:Date.now()});await b.commit();
- }}catch(e){console.error(e);S.err=(e.code||'error')+': '+(e.message||e)}
- const id=sessionStorage.getItem('po-u');listen();setTimeout(()=>{if(!S.users.length&&!S.err){S.err='Timed out after 12s - the network may be blocking Firebase (try mobile data).';render()}},12000);if(id)S.pre=id;render()})();
+ }}catch(e){console.error(e);S.err='setup -> '+(e.code||'error')+': '+(e.message||e)}
+ const id=sessionStorage.getItem('po-u');listen();setTimeout(()=>{if(!S.users.length&&!S.err){S.err='no response -> Timed out after 12s - the network may be blocking Firebase (try mobile data).';render()}},12000);if(id)S.pre=id;render()})();
 
 // ---------- render ----------
 function render(){
  const f=document.activeElement,fid=f&&f.id,ss=f&&f.selectionStart;
  if(S.pre&&S.users.length){S.user=S.users.find(u=>u.id===S.pre)||null;S.pre=null;if(S.user)S.tab=TABS[S.user.role][0][0]}
- if(!S.user){$('#app').innerHTML=`<header><div class="brand">🍽️ Kitchen Procurement<small>Who's ordering?</small></div></header><div class="login">${S.users.map(u=>`<div class="card who" data-a="pick" data-id="${u.id}"><div class="av">${esc(u.name[0])}</div><div class="nm">${esc(u.name)}</div><div class="mut">${ROLES[u.role]}</div></div>`).join('')||S.err?`<div class="card" style="grid-column:1/-1"><b>Can't reach the database</b><p class="mut">${esc(S.err)}</p><p class="mut">Check that the new firestore.rules are published in Firebase, and that you opened the file from a web address (https://) or a local server rather than inside the chat preview.</p></div>`:'<p class="mut">Loading…</p>'}</div>`;return}
+ if(!S.user){$('#app').innerHTML=`<header><div class="brand">🍽️ Kitchen Procurement<small>Who's ordering? · v4</small></div></header><div class="login">${S.users.map(u=>`<div class="card who" data-a="pick" data-id="${u.id}"><div class="av">${esc(u.name[0])}</div><div class="nm">${esc(u.name)}</div><div class="mut">${ROLES[u.role]}</div></div>`).join('')||S.err?`<div class="card" style="grid-column:1/-1"><b>Can't reach the database (v4)</b><p class="mut">${esc(S.err)}</p><p class="mut">Check that the new firestore.rules are published in Firebase, and that you opened the file from a web address (https://) or a local server rather than inside the chat preview.</p></div>`:'<p class="mut">Loading…</p>'}</div>`;return}
  const u=S.user,tabs=TABS[u.role],pend=S.orders.filter(o=>o.status==='pending').length,appr=S.orders.filter(o=>o.status==='approved').length;
  const bd={approve:pend,buy:appr};
  $('#app').innerHTML=`<header><div class="brand">${esc(u.name)}<small><span class="dot ${S.live?'':'off'}"></span>${ROLES[u.role]}</small></div><button class="btn s sm" data-a="out">Log out</button></header>${VIEW[S.tab]?.()||''}
