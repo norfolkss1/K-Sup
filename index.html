@@ -37,8 +37,8 @@ nav i{position:absolute;top:0;right:22%;background:var(--bad);color:#fff;border-
 <div id="app"></div><div id="modal" class="mb" hidden></div><div id="toast"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,deleteField,onSnapshot,collection,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const db=getFirestore(initializeApp({
+import {initializeFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,deleteField,onSnapshot,collection,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db=initializeFirestore(initializeApp({
   apiKey: "AIzaSyBqqcXUkCrank_UNwdSwK8zsBEsQP7uIp4",
   authDomain: "central-order-board.firebaseapp.com",
   databaseURL: "https://central-order-board-default-rtdb.asia-southeast1.firebasedatabase.app",
@@ -46,7 +46,7 @@ const db=getFirestore(initializeApp({
   storageBucket: "central-order-board.firebasestorage.app",
   messagingSenderId: "131290373437",
   appId: "1:131290373437:web:64fceb53527a2093113954"
-}));
+}),{experimentalForceLongPolling:true});
 const CATALOG={"Vegetables & Fruits": ["Apple Green", "Asparagus", "Avocado", "Banana", "Basil", "Beetroot", "Berries", "Broccolini", "Capsicum", "Carrot", "Cauliflower", "Celery", "Cherry Tomato", "Chervil", "Chili", "Chives", "Corriander", "Cucumber", "Dill", "Dragon Fruit", "Eggplant", "Fennel", "French Beans", "Garlic - Peel/Whole", "Kale", "Kiwi", "Leek", "Lemon", "Lettuce Radichio", "Lettuce Romain", "Letuce Iceberg", "Lime", "Micross", "Mint", "Mushroom Buton", "Onion: Red/White/Brown", "Orange", "Padron Peppers", "Papaya Green", "Parsley", "Passion Fruit", "Pineapple", "Plum", "Pomegranate", "Potato Finger", "Potato Local", "Purple Potato", "Red Cabbage", "Rock Melon", "Rocket Baby", "Rosemary", "Snow Peas", "Spinach", "Spring Onion", "Strawberry", "Sweet Potato", "Taragon", "Thyme", "Tomato Local", "Watermelon", "Zuchini Green"], "Dry Products": ["Agar-Agar", "Anchovie Black", "Apple Cider Vinegar", "BBQ Sauce", "Baked Beans", "Baking Powder", "Balsamic", "Bay Leaf", "Black Olive", "Black Pepper Whole", "Black Quinoa", "Bran Flakes", "Chia Seeds", "Chick Pea", "Chilli Jam", "Choco Pop", "Cinamon Powder", "Coconut Water", "Condenced Milk", "Corn Flakes", "Corn Starch", "Dry Apricot", "Dry Crunberry", "Egg", "Falafel Frozen", "Fish Sauce", "Flax Seed", "Foul Madames", "French Fries", "Frying Oil", "Gherkin", "Green Olives", "Green Peas Frozen", "Hazelnut", "Honey", "Horseradish Sauce", "Icing Sugar", "Ketchup", "Macaroni", "Maple Syrup", "Mayonaise", "Mustard", "Nutella", "Oil Corn", "Olive Oil", "Panko Breadcrumb", "Paprika", "Peanut", "Peanut Butter Crunchy", "Pecans", "Penne", "Picquilo Peppers", "Pista Stick/whole", "Pomegranat Molases", "Prunes", "Pumpkin Seed", "Red Vinegar", "Rice Vinegar", "Saffron", "Salt Fine", "Salt Maldon", "Sambal Oliek", "Soy Sauce", "Spaghetti", "Squid Ink", "Sushi Rice", "Sweet Potato Fries", "T45 Flour", "Tagliatelle", "Tahina", "Tempura Mix", "Tomato Paste", "Tomato Peeled", "Truffle Oil", "Walnut", "White Vinegar", "Whole Oats", "Worcesteshire Sauce"], "Protein": ["Beef Cold Cuts", "Beef Croqutas", "Beef Cuberoll Prime", "Beef Sausage", "Beef Trimmings", "Cheese Croquetas", "Chicken Breast W/wing", "Chicken Croquetas", "Chicken Sausage", "Chicken Whole", "Cod Fillet", "Lamb Rack", "Salmon Whole", "Shrimp 16/20", "Shrimp U15 With Head", "Smocked Mackrel", "Smocked Salmon", "Squid", "Turkey Bacon"], "Dairy": ["Arabic Cheese", "Brie Cheese", "Burata", "Butter", "Cheddar Cheese", "Cream", "Cream Cheese", "Feta", "Labneh", "Manchego Cheese", "Milk Long Life", "Parmesan", "Provolone", "Ricotta", "Yoghurt"], "Bread": ["Arabic Bread", "Bagel", "Bocadillo Bread", "Brioche", "Burger Bun", "Crystal Bread", "English Muffin", "Grisini", "Lavash", "Slider Bun", "Sourdough", "White Sourdough"], "Pastry": ["Acai", "Arabic Sweet", "Bamboo Leaves", "Banana Chips", "Chia", "Chocolate", "Coco Jalila Chocolate", "Cocoa Powder", "Dates", "Flour", "Frozen Berries", "Fruit Puree", "ME Macaroones", "Oats", "Pinacolada Icecream", "Pistachio Spread", "Sago", "Sugar", "Whipping Cream"], "BQT/ MIX ORDER": []};
 const stateRef=doc(db,'board_state','current'),cfgRef=doc(db,'po_config','users');
 const ROLES={chef:'Sous Chef / Orders',exec:'Executive Chef',purchasing:'Purchasing'};
@@ -74,9 +74,9 @@ const item=id=>S.items[id]||S.tmp[id];
 // ---------- data ----------
 const fail=e=>{console.error(e);toast('Could not save — check connection')};
 function listen(){
- onSnapshot(collection(db,'po_catalog'),s=>{S.items={};s.forEach(d=>S.items[d.id]={id:d.id,...d.data()});S.live=true;render()},e=>{S.live=false;S.err=e.code+': '+e.message;render()});
+ onSnapshot(collection(db,'po_catalog'),s=>{S.items={};s.forEach(d=>S.items[d.id]={id:d.id,...d.data()});S.live=true;render()},e=>{S.live=false;S.err=(e.code||'error')+': '+(e.message||e);render()});
  onSnapshot(collection(db,'po_orders'),s=>{S.orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);render()});
- onSnapshot(cfgRef,s=>{if(s.exists())S.users=s.data().list||[];render()},e=>{S.err=e.code+': '+e.message;render()});
+ onSnapshot(cfgRef,s=>{if(s.exists())S.users=s.data().list||[];render()},e=>{S.err=(e.code||'error')+': '+(e.message||e);render()});
  onSnapshot(stateRef,s=>{S.board=s.data()||{};render()});
 }
 (async()=>{try{
@@ -84,8 +84,8 @@ function listen(){
  if(!c.exists()){
   await setDoc(cfgRef,{list:[{id:'u1',name:'Sous Chef',role:'chef',pin:'1111'},{id:'u2',name:'Executive Chef',role:'exec',pin:'2222'},{id:'u3',name:'Purchasing',role:'purchasing',pin:'3333'}]});
   const b=writeBatch(db);for(const c in CATALOG)for(const n of CATALOG[c])b.set(doc(db,'po_catalog',bid(c,n)),{name:n,cat:c,code:'',price:0,unit:'',supplier:'',photo:'',upd:Date.now()});await b.commit();
- }}catch(e){console.error(e);S.err=(e.code||'')+' '+e.message}
- const id=sessionStorage.getItem('po-u');listen();if(id)S.pre=id;render()})();
+ }}catch(e){console.error(e);S.err=(e.code||'error')+': '+(e.message||e)}
+ const id=sessionStorage.getItem('po-u');listen();setTimeout(()=>{if(!S.users.length&&!S.err){S.err='Timed out after 12s - the network may be blocking Firebase (try mobile data).';render()}},12000);if(id)S.pre=id;render()})();
 
 // ---------- render ----------
 function render(){
