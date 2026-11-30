@@ -61,6 +61,54 @@ input.pi{width:84px;text-align:right;padding:6px 8px}
 .wkb{display:inline-block;background:#fde8b5;color:#6b4200;border-radius:12px;padding:2px 9px;font-size:12px;font-weight:700}
 .wt input{padding:5px 6px;font-size:13px}
 
+
+/* ===== K-Sup design system (applied app-wide) ===== */
+:root{--br1:#3cc189;--br2:#14663f;--brand:linear-gradient(135deg,#3cc189,#14663f);--gold:#f2b84b;--sh:0 1px 2px rgba(15,40,28,.06),0 8px 22px rgba(15,40,28,.07)}
+:root[data-theme=dark]{--sh:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35)}
+body{background:radial-gradient(820px 380px at 6% -8%,rgba(52,177,122,.15),transparent 60%),radial-gradient(640px 320px at 102% 0,rgba(242,184,75,.14),transparent 55%),var(--bg);background-attachment:fixed}
+:root[data-theme=dark] body{background:radial-gradient(820px 380px at 6% -8%,rgba(52,177,122,.12),transparent 60%),radial-gradient(640px 320px at 102% 0,rgba(242,184,75,.07),transparent 55%),var(--bg);background-attachment:fixed}
+body.lp-on{background:radial-gradient(900px 440px at 10% -6%,rgba(52,177,122,.24),transparent 60%),radial-gradient(720px 400px at 96% 6%,rgba(242,184,75,.24),transparent 55%),var(--bg);background-attachment:fixed}
+header{background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+header[class*=r-]:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--rc)}
+header.lh{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+#app h2{font-weight:800;letter-spacing:-.2px}
+#app h2:before{content:'';display:inline-block;width:5px;height:.95em;border-radius:3px;background:var(--brand);margin-right:9px;vertical-align:-1px}
+.card{border-radius:16px;box-shadow:var(--sh);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.card[data-a]{transition:transform .15s,box-shadow .15s}.card[data-a]:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,40,28,.13)}.card[data-a]:active{transform:scale(.985)}
+.btn{background:var(--brand);box-shadow:0 4px 12px rgba(20,102,63,.28);transition:transform .1s,box-shadow .15s,filter .15s}.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97);box-shadow:0 2px 6px rgba(20,102,63,.3)}
+.btn.s{background:var(--p);box-shadow:none}.btn.s:hover{border-color:var(--br1)}
+.btn.d{background:linear-gradient(135deg,#e5604f,#b03022);box-shadow:0 4px 12px rgba(176,48,34,.28)}
+.btn:disabled{filter:grayscale(.6);opacity:.6}
+.chip{transition:all .15s}.chip:hover{border-color:var(--br1)}
+.chip.on:not(.dchip){background:var(--brand);color:#fff;border-color:transparent;box-shadow:0 3px 9px rgba(20,102,63,.3)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--br1);box-shadow:0 0 0 3px rgba(60,193,137,.28)}
+.th{border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.bd{border:1px solid rgba(0,0,0,.05)}
+.bw i{background:var(--brand)}
+.kp div{background:linear-gradient(160deg,var(--p),var(--ac2));box-shadow:var(--sh);border-radius:14px}.kp b{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{background:color-mix(in srgb,var(--p) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(15,40,28,.1);border-top:0}
+nav button{transition:color .15s}nav button b{transition:transform .18s}
+nav button.on{color:var(--br2)}:root[data-theme=dark] nav button.on{color:var(--br1)}
+nav button.on b{transform:translateY(-2px) scale(1.14)}
+nav button.on:before{content:'';position:absolute;top:-6px;left:28%;right:28%;height:3px;border-radius:3px;background:var(--brand)}
+.bar .btn{box-shadow:0 8px 22px rgba(20,102,63,.4);border-radius:14px;min-height:48px}
+#toast{border-left:5px solid var(--br1);box-shadow:0 10px 30px rgba(0,0,0,.3);border-radius:14px}
+.card.mut{text-align:center;padding:26px 14px;border-style:dashed;box-shadow:none;background:transparent}
+.card.mut:before{content:'🍽️';display:block;font-size:30px;margin-bottom:6px;opacity:.75}
+.mb{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sheet{border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:sheetUp .28s ease-out}
+@keyframes sheetUp{from{transform:translateY(34px);opacity:0}}
+@media(min-width:700px){.sheet{border-radius:22px}}
+.sheet.full{border-radius:0}
+.sheet .mtop{justify-content:space-between;align-items:center;margin-bottom:14px}
+.mbr{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;color:var(--soft)}.mbr svg{border-radius:6px;box-shadow:0 2px 6px rgba(15,74,42,.3)}
+.mbr .k{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.te #app .card{animation:up .42s both}.te #app .card:nth-child(2){animation-delay:.04s}.te #app .card:nth-child(3){animation-delay:.08s}.te #app .card:nth-child(4){animation-delay:.12s}.te #app .card:nth-child(5){animation-delay:.16s}.te #app .card:nth-child(n+6){animation-delay:.2s}
+.tick.on{background:var(--brand);border-color:transparent;box-shadow:0 3px 9px rgba(20,102,63,.35)}
+table.pt th{background:linear-gradient(180deg,var(--ac2),color-mix(in srgb,var(--ac2) 70%,var(--p)))}
+.tw{box-shadow:var(--sh);border-radius:14px}
+.zb button{border-radius:12px}
+@media print{header,nav,.bar,#toast{display:none!important}body{background:#fff}}
 /* ===== K-Sup brand + welcome ===== */
 body.lp-on{background:radial-gradient(900px 440px at 10% -6%,rgba(52,177,122,.24),transparent 60%),radial-gradient(720px 400px at 96% 6%,rgba(242,184,75,.24),transparent 55%),var(--bg);background-attachment:fixed}
 header.lh{background:transparent}
@@ -148,7 +196,7 @@ const fdt=t=>t?new Date(t).toLocaleString([],{day:'numeric',month:'short',hour:'
 const emo=c=>EMO[(c||'').slice(0,3)]||EMO[(c||'').slice(0,3).toUpperCase()]||'📦';
 const total=l=>l.reduce((a,x)=>a+x.qty*x.price,0);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200)};
-const modal=(h,w,nf)=>{const m=$('#modal');if(h==null){m.hidden=true;m.innerHTML='';return}m.innerHTML='<div class="sheet'+(w?' wide':'')+(S.fs&&!nf?' full':'')+'">'+(nf?'':'<div class="mtop"><button class="fsb" data-a="fs">'+(S.fs?'⤡ Exit full screen':'⛶ Full screen')+'</button></div>')+h+'</div>';m.hidden=false};
+const modal=(h,w,nf)=>{const m=$('#modal');if(h==null){m.hidden=true;m.innerHTML='';return}m.innerHTML='<div class="sheet'+(w?' wide':'')+(S.fs&&!nf?' full':'')+'">'+(nf?'':'<div class="mtop"><span class="mbr">'+LOGO(22)+'<span><span class="k">K-</span>Sup</span></span><button class="fsb" data-a="fs">'+(S.fs?'⤡ Exit full screen':'⛶ Full screen')+'</button></div>')+h+'</div>';m.hidden=false};
 const fsToggle=()=>{S.fs=!S.fs;const sh=document.querySelector('#modal .sheet'),b=document.querySelector('#modal .fsb');if(sh)sh.classList.toggle('full',S.fs);if(b)b.textContent=S.fs?'⤡ Exit full screen':'⛶ Full screen'};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')modal()});
 const A={},I={};
@@ -193,7 +241,7 @@ function render(){
   $('#app').innerHTML=`<header class="lh"><div class="grow"></div>${thBtn()}</header><div class="hero">${LOGO(116,'mark')}<div class="wm"><b>K-</b>Sup</div><div class="tag">Kitchen Supply</div></div><div class="greet">${greet()} 👋</div><div class="gsub">${new Date().toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'})} · who's ordering today?</div><div class="login">${S.users.length?S.users.map((u,i)=>`<div class="card who r-${u.role}" style="--i:${i}" data-a="pick" data-id="${u.id}"><div class="av"><span>${esc(u.name[0])}</span><em>${RI[u.role]||'👤'}</em></div><div class="tx"><div class="nm">${esc(u.name)}</div><div class="rl">${ROLES[u.role]}</div></div></div>`).join(''):(S.err?`<div class="card" style="grid-column:1/-1"><b>Can't reach the database</b><p class="mut">${esc(S.err)}</p><p class="mut">Check that the new firestore.rules are published in Firebase, and that you opened the file from a web address (https://) or a local server rather than inside the chat preview.</p></div>`:'<div class="ld"><span></span><span></span><span></span></div>')}</div><div class="lf"><span class="dot ${S.live?'':'off'}"></span>${S.live?'Connected':'Connecting…'} · K-Sup v7</div>`;return}
  document.body.classList.remove('lp-on');const u=S.user,tabs=TABS[u.role],pend=S.orders.filter(o=>o.status==='pending').length,appr=S.orders.filter(o=>o.status==='approved').length;
  const bd={approve:pend,buy:appr};
- $('#app').innerHTML=`<header><div class="lgm">${LOGO(38)}</div><div class="brand">${esc(u.name)}<small><span class="dot ${S.live?'':'off'}"></span>${ROLES[u.role]}</small></div>${thBtn()}<button class="btn s sm" data-a="out">Log out</button></header>${VIEW[S.tab]?.()||''}
+ $('#app').innerHTML=`<header class="r-${u.role}"><div class="lgm">${LOGO(38)}</div><div class="brand">${esc(u.name)}<small><span class="dot ${S.live?'':'off'}"></span>${ROLES[u.role]}</small></div>${thBtn()}<button class="btn s sm" data-a="out">Log out</button></header>${VIEW[S.tab]?.()||''}
  <nav>${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-id="${t[0]}"><b>${t[1]}</b>${t[2]}${bd[t[0]]?`<i>${bd[t[0]]}</i>`:''}</button>`).join('')}</nav>`;
  if(fid&&$('#'+fid)){$('#'+fid).focus();try{$('#'+fid).setSelectionRange(ss,ss)}catch(e){}}
 }
@@ -252,7 +300,7 @@ A.pick=t=>{const u=S.users.find(x=>x.id===t.dataset.id);S.pin='';S.pu=u;modal(`<
 A.key=t=>{const k=t.dataset.id,d=$('#dots');S.pin=k==='⌫'?S.pin.slice(0,-1):(S.pin+k).slice(0,4);d.innerHTML=pinDots(S.pin.length);
  if(S.pin.length===4){if(S.pin===S.pu.pin){S.user=S.pu;sessionStorage.setItem('po-u',S.pu.id);S.tab=TABS[S.pu.role][0][0];modal();render()}else{d.classList.add('shake');setTimeout(()=>{d.classList.remove('shake');S.pin='';d.innerHTML=pinDots(0)},350)}}};
 A.out=()=>{S.user=null;S.cart={};S.pulled=[];S.pinfo=[];S.carry=[];S.note='';S.mk={};S.mkOff={};sessionStorage.removeItem('po-u');render()};
-A.tab=t=>{S.lim=200;S.tab=t.dataset.id;S.sup='All';S.cat='All';S.q='';render();scrollTo(0,0)};
+A.tab=t=>{document.body.classList.add('te');setTimeout(()=>document.body.classList.remove('te'),650);S.lim=200;S.tab=t.dataset.id;S.sup='All';S.cat='All';S.q='';render();scrollTo(0,0)};
 A.cat=t=>{S.cat=t.dataset.id;S.lim=200;render()};A.more=()=>{S.lim+=200;render()};A.sf=t=>{S.sf=t.dataset.id;render()};A.per=t=>{S.per=+t.dataset.id;render()};
 I.sup=t=>{S.sup=t.value;S.lim=200;render()};
 A.hv=t=>{S.hv=t.dataset.id;render()};A.hper=t=>{S.hp=+t.dataset.id;render()};
@@ -328,7 +376,7 @@ A.ccol=t=>{const x=grp(S.d).find(g=>g.k===t.dataset.s);if(x)cpy(x.rows.map(([l])
 A.csup=t=>{const x=grp(S.d).find(g=>g.k===t.dataset.id);if(x)cpy(tsv(x.rows.map(([l])=>lrow(l))))};
 A.call=()=>cpy(tsv([['Supplier','Item code','Item name','Unit','Qty','Price'],...grp(S.d).flatMap(x=>x.rows.map(([l])=>[x.name,...lrow(l)]))]));
 A.pwin=()=>{const o=S.d,g=grp(o),dn=o.done||{},w=window.open('','_blank');if(!w)return toast('Allow pop-ups to open the window');
- w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(o.no)}</title><style>body{font:14px system-ui,sans-serif;margin:20px}table{border-collapse:collapse;width:100%;margin-bottom:16px}th,td{border:1px solid #999;padding:5px 8px;text-align:left}th{background:#eee}.r{text-align:right}h3{margin:14px 0 6px}</style><h2>${esc(o.no)} — ${esc(o.by)} · ${fdt(o.at)}</h2>${o.wk?`<p>📅 ${esc(o.wk.name)} — delivery ${dlab(o.wk.date)}</p>`:''}${o.execNote?`<p>💬 ${esc(o.execNote)}</p>`:''}${g.map(x=>`<h3>${dn[x.k]?'☑':'☐'} ${esc(x.name)}</h3><table><tr><th>Item code</th><th>Item name</th><th>Unit</th><th class="r">Qty</th><th class="r">Price (AED)</th></tr>${x.rows.map(([l])=>`<tr><td>${esc(l.code||'')}</td><td>${esc(l.name)}${l.comment?'<br><i>💬 '+esc(l.comment)+'</i>':''}</td><td>${esc(l.unit||'')}</td><td class="r">${l.qty}</td><td class="r">${money(l.price)}</td></tr>`).join('')}</table>`).join('')}<p><b>Total: AED ${money(total(o.lines))}</b></p>`);w.document.close()};
+ w.document.write(`<!doctype html><meta charset="utf-8"><title>K-Sup · ${esc(o.no)}</title><style>body{font:14px system-ui,sans-serif;margin:20px}table{border-collapse:collapse;width:100%;margin-bottom:16px}th,td{border:1px solid #999;padding:5px 8px;text-align:left}th{background:#eee}.r{text-align:right}h3{margin:14px 0 6px}</style><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">${LOGO(34)}<b style="font-size:22px;color:#14663f">K-Sup</b><span style="color:#666;letter-spacing:.2em;font-size:11px">KITCHEN SUPPLY</span></div><h2>${esc(o.no)} — ${esc(o.by)} · ${fdt(o.at)}</h2>${o.wk?`<p>📅 ${esc(o.wk.name)} — delivery ${dlab(o.wk.date)}</p>`:''}${o.execNote?`<p>💬 ${esc(o.execNote)}</p>`:''}${g.map(x=>`<h3>${dn[x.k]?'☑':'☐'} ${esc(x.name)}</h3><table><tr><th>Item code</th><th>Item name</th><th>Unit</th><th class="r">Qty</th><th class="r">Price (AED)</th></tr>${x.rows.map(([l])=>`<tr><td>${esc(l.code||'')}</td><td>${esc(l.name)}${l.comment?'<br><i>💬 '+esc(l.comment)+'</i>':''}</td><td>${esc(l.unit||'')}</td><td class="r">${l.qty}</td><td class="r">${money(l.price)}</td></tr>`).join('')}</table>`).join('')}<p><b>Total: AED ${money(total(o.lines))}</b></p>`);w.document.close()};
 const upd=async(p,m)=>{try{await updateDoc(doc(db,'po_orders',S.d.id),p);modal();toast(m)}catch(e){fail(e)}};
 const ut=()=>{$('#tot').textContent='AED '+money(total(S.d.lines))};
 I.lc=t=>{S.d.lines[+t.dataset.id].code=t.value};I.ln=t=>{S.d.lines[+t.dataset.id].name=t.value};I.lu=t=>{S.d.lines[+t.dataset.id].unit=t.value};
